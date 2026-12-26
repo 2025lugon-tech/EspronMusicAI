@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b20">
+<title>ESPROMUSIC AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100b20;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:35px 15px;background:linear-gradient(145deg,#241044,#100b20)}
+.logo{font-size:48px;color:#bd8cff}
+h1{letter-spacing:3px;margin:5px}
+header p{color:#b8a8d4;font-size:12px}
+main{max-width:600px;margin:auto;padding:22px}
+h2{font-size:22px}
+.card{background:#1e1730;border:1px solid #49336c;border-radius:17px;padding:20px;margin:18px 0}
+label{display:block;margin:15px 0 8px;color:#d9c9ff}
+textarea,select,input{width:100%;padding:13px;border-radius:10px;border:1px solid #59447c;background:#100b20;color:white;font-size:15px}
+textarea{min-height:110px;resize:vertical}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,#873bdb,#bd63ed);color:white;font-size:15px;font-weight:bold;margin-top:14px;cursor:pointer}
+.secondary{background:#302244}
+footer{text-align:center;color:#827394;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">♫</div>
+<h1>ESPRO MUSIC AI</h1>
+<p>CREA MÚSICA CON INTELIGENCIA ARTIFICIAL</p>
+</header>
+<main>
+<h2>¿Qué canción creamos hoy?</h2>
+
+<div class="card">
+<h3>✍️ Crear con mi letra</h3>
+<label>Nombre de la canción</label>
+<input id="nombre" placeholder="Nombre de tu canción">
+<label>Escribe tu letra</label>
+<textarea id="letra" placeholder="Escribe aquí la letra de tu canción..."></textarea>
+<label>Género musical</label>
+<select id="genero">
+<option>Pop</option><option>Reggaetón</option><option>Banda</option>
+<option>Norteño</option><option>Rock</option><option>Rap</option>
+<option>Balada</option><option>Cumbia</option>
+</select>
+<label>Tipo de voz</label>
+<select id="voz"><option>Masculina</option><option>Femenina</option></select>
+<button onclick="crear('letra')">CREAR CANCIÓN</button>
+</div>
+
+<div class="card">
+<h3>✨ Crear desde una idea</h3>
+<label>¿De qué tratará tu canción?</label>
+<textarea id="idea" placeholder="Ejemplo: una canción romántica sobre un amor imposible..."></textarea>
+<label>Estilo musical</label>
+<select id="estilo">
+<option>Pop</option><option>Reggaetón</option><option>Banda</option>
+<option>Norteño</option><option>Rock</option><option>Rap</option>
+<option>Balada</option><option>Cumbia</option>
+</select>
+<button onclick="crear('idea')">GENERAR DESDE MI IDEA</button>
+</div>
+
+<div class="card">
+<h3>🎧 Mi biblioteca</h3>
+<p id="biblioteca">Tus canciones aparecerán aquí.</p>
+</div>
+</main>
+<footer>ESPROMUSIC AI · TU MÚSICA, TU ESTILO</footer>
+<script>
+function crear(tipo){
+let nombre=document.getElementById('nombre').value;
+let letra=document.getElementById('letra').value;
+let idea=document.getElementById('idea').value;
+let texto=tipo==='letra'?letra:idea;
+if(!texto.trim()){
+alert('Escribe tu letra o tu idea primero.');
+return;
+}
+let genero=tipo==='letra'?document.getElementById('genero').value:document.getElementById('estilo').value;
+let cancion={nombre:nombre||'Nueva canción',texto,genero,fecha:new Date().toLocaleDateString()};
+let lista=JSON.parse(localStorage.getItem('esproCanciones')||'[]');
+lista.push(cancion);
+localStorage.setItem('esproCanciones',JSON.stringify(lista));
+mostrar();
+alert('¡Tu proyecto de canción se guardó en la biblioteca!');
+}
+function mostrar(){
+let lista=JSON.parse(localStorage.getItem('esproCanciones')||'[]');
+document.getElementById('biblioteca').innerHTML=lista.length?
+lista.map(c=>'<p>🎵 '+c.nombre+' · '+c.genero+' · '+c.fecha+'</p>').join(''):'Tus canciones aparecerán aquí.';
+}
+mostrar();
+</script>
+</body>
+</html>
