@@ -68,7 +68,46 @@ input[type=file]{padding:10px}
  .card{padding:15px}
  button{padding:16px}
 }
+
 </style>
+ .planes{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+.plan{
+ background:#171025;
+ border:1px solid #674394;
+ border-radius:14px;
+ padding:16px;
+}
+.plan h4{
+ color:#e5caff;
+ font-size:18px;
+}
+.precio{
+ font-size:27px;
+ font-weight:bold;
+ color:white;
+ margin:12px 0;
+}
+.plan ul{
+ padding-left:19px;
+ color:#c8b4e5;
+ font-size:13px;
+ line-height:1.8;
+}
+.plan-premium{
+ border-color:#bd63ed;
+ background:linear-gradient(145deg,#30204a,#171025);
+}
+.plan button{
+ font-size:12px;
+ padding:12px;
+}
+@media(max-width:480px){
+ .planes{grid-template-columns:1fr;}
+}
 </head>
 
 <body>
